@@ -22,6 +22,9 @@ class NeedViewSet(ModelViewSet):
             return Need.objects.filter(student=user)
         return Need.objects.all()
 
+    def perform_create(self, serializer):
+        serializer.save(student=self.request.user)
+
     # --- ADD THIS SECTION BELOW ---
     @action(detail=True, methods=['post'], permission_classes=[IsAuthenticated])
     def pledge(self, request, pk=None):
